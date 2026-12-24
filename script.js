@@ -9,14 +9,15 @@ var ARTIST_LINKS = [
   ['My Music', 'https://reurl.cc/VYdVMA']
 ];
 var SONGS = [
-  { name: '你我一起', info: '參與歌詞｜2020-02-10-上架', cover: 'assets/img1/AA.你我一起.jpg', file: '你我一起.mp3', concept: '', links: null },
-  { name: '面具', info: '參與歌詞｜2020-02-10-上架', cover: 'assets/img1/AB.面具.png', file: '面具.mp3', concept: '', links: null },
-  { name: '妳還記得嗎？', info: '復刻愛情首部曲｜2021-08-30-上架', cover: 'assets/img1/02.妳還記得嗎.jpg', file: '妳還記得嗎.mp3', concept: '', links: null },
-  { name: '再見了 親愛的', info: '紀念愛情上部曲｜2025-05-20-上架', cover: 'assets/img1/03.再見了親愛的.jpg', file: '再見了親愛的.mp3', concept: '', links: null },
-  { name: '疫起回家', info: '紀念愛情上部曲｜2025-08-23-上架', cover: 'assets/img1/04.疫起回家.png', file: '疫起回家.mp3', concept: '', links: null },
-  { name: '告白の搖滾詩', info: '紀念愛情上部曲｜2025-08-29-上架', cover: 'assets/img1/AC.告白的搖滾詩.png', file: '告白的搖滾詩.mp3', concept: '', links: null },
+  { name: '你我一起', folder: '上架歌曲', sub: '合作', info: '參與歌詞｜2020-02-10-上架', cover: 'assets/img1/AA.你我一起.jpg', file: '你我一起.mp3', concept: '', links: null },
+  { name: '面具', folder: '上架歌曲', sub: '合作', info: '參與歌詞｜2020-02-10-上架', cover: 'assets/img1/AB.面具.png', file: '面具.mp3', concept: '', links: null },
+  { name: '妳還記得嗎？', folder: '上架歌曲', sub: '創作', info: '復刻愛情首部曲｜2021-08-30-上架', cover: 'assets/img1/02.妳還記得嗎.jpg', file: '妳還記得嗎.mp3', concept: '', links: null },
+  { name: '再見了 親愛的', folder: '上架歌曲', sub: '創作', info: '紀念愛情上部曲｜2025-05-20-上架', cover: 'assets/img1/03.再見了親愛的.jpg', file: '再見了親愛的.mp3', concept: '', links: null },
+  { name: '疫起回家', folder: '上架歌曲', sub: '創作', info: '紀念愛情上部曲｜2025-08-23-上架', cover: 'assets/img1/04.疫起回家.png', file: '疫起回家.mp3', concept: '', links: null },
+  { name: '告白の搖滾詩', folder: '上架歌曲', sub: '合作', info: '紀念愛情上部曲｜2025-08-29-上架', cover: 'assets/img1/AC.告白的搖滾詩.png', file: '告白的搖滾詩.mp3', concept: '', links: null },
   // 封面副檔名會先找 .jpg，找不到再找 .png
-  { name: '我愛妳，依然', info: '復刻愛情二部曲｜2025-04-01-上架', cover: 'assets/img1/05.我愛妳依然.jpg', alt: 'assets/img1/05.我愛妳依然.png', file: '我愛妳依然.mp3', concept: '', links: null }
+  { name: '我愛妳，依然', folder: '上架歌曲', sub: '創作', info: '復刻愛情二部曲｜2025-04-01-上架', cover: 'assets/img1/05.我愛妳依然.jpg', alt: 'assets/img1/05.我愛妳依然.png', file: '我愛妳依然.mp3', concept: '', links: null },
+  { name: '愛沒有越界', folder: '協作歌曲', sub: 'AI', info: '協作歌曲｜AI', cover: 'assets/img1/BA.愛沒有越界.png', file: '愛沒有越界.mp3', concept: '', links: null }
 ];
 var SOCIAL = [
   ['FB', 'https://reurl.cc/5bnAbn', 'assets/img1/FB.png'],
@@ -39,23 +40,23 @@ function sky(id, inner) {
 }
 var ART = {
   // 音樂沙灘：海、沙灘、舞台、彩旗、觀眾
-  music: '<rect class="sea" y="150" width="400" height="60"/><path d="M0 200Q100 180 200 200T400 196V300H0Z" fill="#f0d49a"/>' +
+  music: '<rect class="sea" y="150" width="400" height="60"/><path class="a-wave" d="M0 170q20-10 40 0t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/><path d="M0 200Q100 180 200 200T400 196V300H0Z" fill="#f0d49a"/>' +
     '<path d="M95 210V105h210v105" fill="none" stroke="#4a3b5c" stroke-width="10"/><rect x="80" y="205" width="240" height="22" fill="#7a4b32"/>' +
     '<path d="M95 108Q200 150 305 108" fill="none" stroke="#333" stroke-width="2"/>' +
-    '<g><path d="M115 115l10 22l10-18z" fill="#e8564f"/><path d="M155 124l10 22l10-20z" fill="#f4b942"/><path d="M195 128l9 22l10-22z" fill="#3fae8c"/><path d="M235 125l10 21l10-23z" fill="#5b7fd6"/><path d="M272 119l10 19l10-23z" fill="#d86aa8"/></g>' +
+    '<g class="a-sway"><path d="M115 115l10 22l10-18z" fill="#e8564f"/><path d="M155 124l10 22l10-20z" fill="#f4b942"/><path d="M195 128l9 22l10-22z" fill="#3fae8c"/><path d="M235 125l10 21l10-23z" fill="#5b7fd6"/><path d="M272 119l10 19l10-23z" fill="#d86aa8"/></g>' +
     '<g fill="#2b2430"><circle cx="200" cy="170" r="10"/><path d="M188 182h24l5 24h-34z"/><rect x="105" y="172" width="30" height="33" rx="3"/><rect x="265" y="172" width="30" height="33" rx="3"/></g>' +
     '<ellipse cx="200" cy="192" rx="15" ry="9" fill="#c9772e" transform="rotate(-30 200 192)"/><path d="M206 188l26-16" stroke="#5a3416" stroke-width="4"/>' +
-    '<g fill="#3a2f3f"><circle cx="60" cy="262" r="15"/><circle cx="105" cy="274" r="17"/><circle cx="155" cy="260" r="14"/><circle cx="205" cy="276" r="18"/><circle cx="258" cy="262" r="15"/><circle cx="305" cy="275" r="17"/><circle cx="350" cy="260" r="14"/></g>' +
+    '<g class="a-jump" fill="#3a2f3f"><circle cx="60" cy="262" r="15"/><circle cx="105" cy="274" r="17"/><circle cx="155" cy="260" r="14"/><circle cx="205" cy="276" r="18"/><circle cx="258" cy="262" r="15"/><circle cx="305" cy="275" r="17"/><circle cx="350" cy="260" r="14"/></g>' +
     '<path d="M60 248l-12-26M158 246l14-28M300 258l-6-30" stroke="#3a2f3f" stroke-width="6" stroke-linecap="round"/>',
   // 系統工坊：螢幕、筆電、伺服器、印表機、手機、齒輪
   sys: '<rect y="232" width="400" height="68" fill="#8a5f3d"/>' +
-    '<rect x="25" y="70" width="70" height="162" rx="6" fill="#2e3440"/><g fill="#5eead4"><circle cx="40" cy="92" r="4"/><circle cx="40" cy="132" r="4"/><circle cx="40" cy="172" r="4"/></g><path d="M52 92h30M52 132h30M52 172h30M36 205h48M36 215h48" stroke="#8b93a5" stroke-width="4"/>' +
-    '<rect x="115" y="100" width="130" height="88" rx="6" fill="#1f2430"/><rect x="123" y="108" width="114" height="72" fill="#e9f4ff"/><path d="M133 122h60M133 138h90M133 154h45" stroke="#3b82c4" stroke-width="6"/><path d="M170 188h20l6 36h-32z" fill="#596070"/><rect x="145" y="222" width="70" height="10" fill="#3c4250"/>' +
-    '<rect x="255" y="150" width="80" height="55" rx="4" fill="#3c4250"/><rect x="261" y="156" width="68" height="43" fill="#bde7d4"/><path d="M245 205h100l12 18H233z" fill="#aab2c0"/>' +
+    '<rect x="25" y="70" width="70" height="162" rx="6" fill="#2e3440"/><g class="a-blink" fill="#5eead4"><circle cx="40" cy="92" r="4"/><circle cx="40" cy="132" r="4"/><circle cx="40" cy="172" r="4"/></g><path d="M52 92h30M52 132h30M52 172h30M36 205h48M36 215h48" stroke="#8b93a5" stroke-width="4"/>' +
+    '<rect x="115" y="100" width="130" height="88" rx="6" fill="#1f2430"/><rect x="123" y="108" width="114" height="72" fill="#e9f4ff"/><svg x="123" y="108" width="114" height="72" viewBox="123 108 114 72"><path class="a-scroll" d="M133 122h60M133 138h90M145 154h45M133 170h75M133 186h60M133 202h90M145 218h45M133 234h75" stroke="#3b82c4" stroke-width="6"/></svg><path d="M170 188h20l6 36h-32z" fill="#596070"/><rect x="145" y="222" width="70" height="10" fill="#3c4250"/>' +
+    '<rect x="255" y="150" width="80" height="55" rx="4" fill="#3c4250"/><rect x="261" y="156" width="68" height="43" fill="#bde7d4"/><g fill="#1f7a5c"><rect class="a-grow" x="267" y="163" width="52" height="6"/><rect class="a-grow" style="animation-delay:-.7s" x="267" y="175" width="40" height="6"/><rect class="a-grow" style="animation-delay:-1.3s" x="267" y="187" width="56" height="6"/></g><path d="M245 205h100l12 18H233z" fill="#aab2c0"/>' +
     '<rect x="120" y="248" width="120" height="18" rx="4" fill="#d9dee8"/><rect x="255" y="244" width="22" height="32" rx="10" fill="#d9dee8"/>' +
     '<rect x="300" y="248" width="70" height="30" rx="5" fill="#596070"/><rect x="312" y="232" width="46" height="24" fill="#fff"/>' +
-    '<rect x="355" y="160" width="28" height="52" rx="6" fill="#1f2430"/><rect x="359" y="167" width="20" height="34" fill="#ffd98a"/>' +
-    '<g fill="none" stroke="#e8a33d" stroke-width="11" stroke-dasharray="9 7"><circle cx="255" cy="70" r="24"/><circle cx="298" cy="105" r="15"/></g>',
+    '<rect x="355" y="160" width="28" height="52" rx="6" fill="#1f2430"/><rect class="a-blink" x="359" y="167" width="20" height="34" fill="#ffd98a"/>' +
+    '<g fill="none" stroke="#e8a33d" stroke-width="11" stroke-dasharray="9 7"><circle class="a-spin" cx="255" cy="70" r="24"/><circle class="a-spin" style="animation-direction:reverse" cx="298" cy="105" r="15"/></g>',
   // 勞資燈塔
   law: '<rect class="sea" y="200" width="400" height="100"/><path d="M110 300Q130 215 200 210T300 300Z" fill="#5e564f"/>' +
     '<g class="beam" fill="#ffe680"><path d="M180 82L0 30v100z"/><path d="M220 82L400 30v100z"/></g>' +
@@ -65,14 +66,15 @@ var ART = {
   // 人資承辦：辦公桌、文件、印章、計算機
   biz: '<rect y="190" width="400" height="110" fill="#9a6b45"/>' +
     '<g transform="rotate(-8 120 190)"><rect x="60" y="110" width="120" height="160" fill="#fff"/><path d="M78 140h84M78 162h84M78 184h60M78 206h84" stroke="#8a93a0" stroke-width="5"/><circle cx="145" cy="240" r="18" fill="none" stroke="#c0392b" stroke-width="5"/></g>' +
-    '<rect x="215" y="150" width="90" height="120" rx="8" fill="#2e3440"/><rect x="226" y="162" width="68" height="24" fill="#bde7d4"/><g fill="#d9dee8"><circle cx="238" cy="207" r="8"/><circle cx="260" cy="207" r="8"/><circle cx="282" cy="207" r="8"/><circle cx="238" cy="230" r="8"/><circle cx="260" cy="230" r="8"/><circle cx="282" cy="230" r="8"/><circle cx="238" cy="253" r="8"/><circle cx="260" cy="253" r="8"/></g><circle cx="282" cy="253" r="8" fill="#e8a33d"/>' +
-    '<path d="M330 215h44v-14l-14-6v-30a12 12 0 1 0-16 0v30l-14 6z" fill="#7a2e28"/><rect x="326" y="215" width="52" height="14" fill="#c0392b"/>',
+    '<rect x="215" y="150" width="90" height="120" rx="8" fill="#2e3440"/><rect x="226" y="162" width="68" height="24" fill="#bde7d4"/><rect class="a-blink" x="278" y="167" width="10" height="14" fill="#1f7a5c"/><g fill="#d9dee8"><circle cx="238" cy="207" r="8"/><circle cx="260" cy="207" r="8"/><circle cx="282" cy="207" r="8"/><circle cx="238" cy="230" r="8"/><circle cx="260" cy="230" r="8"/><circle cx="282" cy="230" r="8"/><circle cx="238" cy="253" r="8"/><circle cx="260" cy="253" r="8"/></g><circle cx="282" cy="253" r="8" fill="#e8a33d"/>' +
+    '<g class="a-stamp"><path d="M330 215h44v-14l-14-6v-30a12 12 0 1 0-16 0v30l-14 6z" fill="#7a2e28"/><rect x="326" y="215" width="52" height="14" fill="#c0392b"/></g>',
   // 留言碼頭：木棧道、小船、瓶中信
   mail: '<rect class="sea" y="170" width="400" height="130"/>' +
+    '<path class="a-wave" d="M0 190q20-10 40 0t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/><path class="a-wave" d="M0 235q20-10 40 0t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#fff" stroke-width="3" opacity=".45"/><path class="a-wave" d="M0 280q20-10 40 0t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#fff" stroke-width="3" opacity=".35"/>' +
     '<path d="M95 300L172 180h56l77 120z" fill="#a8743f"/><path d="M160 200h80M145 223h110M128 249h144M110 278h180" stroke="#6f4a26" stroke-width="4"/>' +
     '<g stroke="#5a3b1e" stroke-width="10" stroke-linecap="round"><path d="M168 165v35M232 165v35M133 210v45M267 210v45M96 265v35M304 265v35"/></g>' +
-    '<path d="M25 215h90l-18 26H43z" fill="#c0392b"/><path d="M70 212v-70l38 58z" fill="#fff"/><path d="M70 212v-72" stroke="#5a3b1e" stroke-width="4"/>' +
-    '<g transform="rotate(-20 345 240)"><rect x="325" y="228" width="44" height="22" rx="10" fill="#bfe8d8" opacity=".9"/><rect x="367" y="234" width="12" height="10" fill="#8a5f3d"/><rect x="334" y="233" width="22" height="12" fill="#fff6d8"/></g>'
+    '<g class="a-bob"><path d="M25 215h90l-18 26H43z" fill="#c0392b"/><path d="M70 212v-70l38 58z" fill="#fff"/><path d="M70 212v-72" stroke="#5a3b1e" stroke-width="4"/></g>' +
+    '<g class="a-float"><rect x="325" y="228" width="44" height="22" rx="10" fill="#bfe8d8" opacity=".9"/><rect x="367" y="234" width="12" height="10" fill="#8a5f3d"/><rect x="334" y="233" width="22" height="12" fill="#fff6d8"/></g>'
 };
 var ROOMS = {
   music: { title: '音樂沙灘', intro: '沙灘上的小音樂祭。點歌名就播放。' },
@@ -84,7 +86,8 @@ var ROOMS = {
 
 /* ================= 展品清單 ================= */
 var items = [];
-SONGS.forEach(function (s, i) { items.push({ id: 'music/' + s.name, room: 'music', group: '上架作品', title: s.name, song: s }); });
+var SONG_ORDER = ['合作', '創作', 'AI'];
+SONGS.slice().sort(function (a, b) { return SONG_ORDER.indexOf(a.sub) - SONG_ORDER.indexOf(b.sub); }).forEach(function (s) { items.push({ id: 'music/' + s.name, room: 'music', group: '上架作品', title: s.name, song: s }); });
 document.querySelectorAll('template[data-room]').forEach(function (t) {
   items.push({ id: t.dataset.room + '/' + t.dataset.group + '/' + t.dataset.title, room: t.dataset.room, group: t.dataset.group, title: t.dataset.title, tpl: t });
 });
@@ -101,7 +104,7 @@ try { seen = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
 function updateStamp() {
   var n = items.filter(function (i) { return seen[i.id]; }).length, total = items.length;
   $('stampFill').style.clipPath = 'inset(' + (100 - n / total * 100) + '% 0 0 0)';
-  $('stampText').textContent = n === total ? '🎉 全部集滿！' : n + ' / ' + total;
+  $('stamp').setAttribute('aria-label', '已點亮 ' + n + ' / ' + total);
   $('stamp').classList.toggle('done', n === total);
 }
 function mark(item) {
@@ -109,11 +112,21 @@ function mark(item) {
   try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch (e) {}
   updateStamp();
 }
-$('reset').onclick = function () {
-  seen = {};
-  try { localStorage.removeItem(KEY); } catch (e) {}
-  updateStamp(); route();
-};
+function toast(button) {
+  var t = $('toast'), r = button.getBoundingClientRect();
+  t.style.left = (r.left + r.width / 2) + 'px';
+  t.style.top = r.top + 'px';
+  t.textContent = '✨ 已點亮';
+  t.classList.remove('show');
+  void t.offsetWidth; // 重新播放動畫
+  t.classList.add('show');
+}
+// 點亮圖檔：找不到 img1 時改找 im1
+document.querySelectorAll('.stamp img').forEach(function (img) {
+  function retry() { if (!img.dataset.tried) { img.dataset.tried = 1; img.src = 'assets/im1/MYs_logo_點亮.png'; } }
+  img.onerror = retry;
+  if (img.complete && !img.naturalWidth) retry();
+});
 
 /* ================= 依時間自動切換 ================= */
 function setTime() {
@@ -126,7 +139,7 @@ setTime();
 setInterval(setTime, 60000);
 
 /* ================= 首頁畫作牆 ================= */
-Object.keys(ART).forEach(function (key) {
+['music', 'biz', 'law', 'sys', 'mail'].forEach(function (key) {
   var a = el('a', 'painting', '<span class="frame">' + sky(key, ART[key]) + '</span><span class="plaque">' + ROOMS[key].title + '</span>');
   a.href = '#' + key;
   $('wall').appendChild(a);
@@ -135,8 +148,10 @@ Object.keys(ART).forEach(function (key) {
 /* ================= 展間 ================= */
 function openItem(item, button) {
   document.querySelectorAll('.exhibit.current').forEach(function (b) { b.classList.remove('current'); });
-  button.classList.add('current', 'seen');
+  button.classList.add('current');
   var panel = $('panel');
+  panel.hidden = false;
+  panel.parentNode.classList.add('open');
   panel.innerHTML = '';
   panel.appendChild(el('h2', '', item.title));
   if (item.song) showSong(panel, item.song);
@@ -147,7 +162,9 @@ function openItem(item, button) {
     panel.appendChild(box);
   }
   mark(item);
-  if (window.innerWidth < 860) panel.scrollIntoView({ behavior: 'smooth' });
+  toast(button); // 版面排好後才抓按鈕位置
+  // 窄畫面：等「已點亮」飄完再捲到內容，避免文字跟按鈕分開
+  if (window.innerWidth < 860) setTimeout(function () { panel.scrollIntoView({ behavior: 'smooth' }); }, 700);
 }
 
 function linkRow(links) {
@@ -180,16 +197,24 @@ function showSong(panel, s) {
 function renderRoom(key) {
   $('room-title').textContent = ROOMS[key].title;
   $('room-intro').textContent = ROOMS[key].intro;
-  var list = $('exhibits'), grid, group;
+  var list = $('exhibits'), grid, group, folder, box;
   list.innerHTML = '';
   items.filter(function (i) { return i.room === key; }).forEach(function (item) {
-    if (item.group !== group) {
-      group = item.group;
-      list.appendChild(el('h2', 'group', group));
-      grid = el('div', 'grid');
-      list.appendChild(grid);
+    var f = item.song && item.song.folder, g = item.song ? item.song.sub : item.group;
+    if (f && f !== folder) {
+      folder = f;
+      box = el('details', '', '<summary>' + f + '</summary>');
+      list.appendChild(box);
+      group = null;
     }
-    var b = el('button', 'exhibit' + (seen[item.id] ? ' seen' : ''));
+    var parent = f ? box : list;
+    if (g !== group) {
+      group = g;
+      parent.appendChild(el('h2', 'group', g));
+      grid = el('div', 'grid');
+      parent.appendChild(grid);
+    }
+    var b = el('button', 'exhibit');
     b.type = 'button';
     b.textContent = item.title;
     b.onclick = function () { openItem(item, b); };
@@ -202,7 +227,6 @@ function renderRoom(key) {
       return '<a href="' + s[1] + '" target="_blank" rel="noopener"><img src="' + s[2] + '" alt="' + s[0] + '"></a>';
     }).join('')));
   }
-  $('panel').innerHTML = '<p>← 點一件展品開始欣賞（手機版請往上點選）。</p>';
 }
 
 function route() {
@@ -212,8 +236,12 @@ function route() {
   ['home', 'room', 'mail'].forEach(function (v) { $('view-' + v).hidden = v !== view; });
   document.querySelectorAll('.nav a').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + key); });
   $('panel').innerHTML = ''; // 離開展間時停止音樂
+  $('panel').hidden = true;
+  $('panel').parentNode.classList.remove('open');
   if (view === 'room') renderRoom(key);
   window.scrollTo(0, 0);
+  var active = document.querySelector('.nav a.active'), nav = document.querySelector('.nav');
+  if (active) nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
 }
 window.addEventListener('hashchange', route);
 
