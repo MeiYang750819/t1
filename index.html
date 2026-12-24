@@ -15,9 +15,9 @@
 <nav class="nav">
   <a href="#home">首頁</a>
   <a href="#music">音樂沙灘</a>
-  <a href="#sys">系統工坊</a>
-  <a href="#law">勞資燈塔</a>
   <a href="#biz">人資承辦</a>
+  <a href="#law">勞資燈塔</a>
+  <a href="#sys">系統工坊</a>
   <a href="#mail">留言碼頭</a>
 </nav>
 
@@ -79,19 +79,15 @@
   <img src="assets/img1/MYs_logo_去背.png" class="footer-logo" alt="MYs Logo">
   <div class="copy">
     <p>&copy; Copyright 2025 MYs System Version:b1.2.131.5</p>
-    <a href="#mail"><img src="assets/img1/mail.png" class="mail-icon" alt="聯絡我們"></a>
   </div>
-  <button type="button" class="reset" id="reset">重新收集印章</button>
 </footer>
 
 <!-- LOGO 印章 -->
-<div class="stamp" id="stamp" role="status">
-  <div class="stamp-logo">
-    <img class="base" src="assets/img1/MYs_logo_去背.png" alt="">
-    <img class="fill" id="stampFill" src="assets/img1/MYs_logo_去背.png" alt="MYs">
-  </div>
-  <span id="stampText"></span>
+<div class="stamp" id="stamp" role="img" aria-label="點亮進度">
+  <img class="base" src="assets/img1/MYs_logo_點亮.png" alt="">
+  <img class="fill" id="stampFill" src="assets/img1/MYs_logo_點亮.png" alt="">
 </div>
+<div class="toast" id="toast" role="status"></div>
 
 <div id="lightbox" class="lightbox" hidden>
   <button type="button" aria-label="關閉">&times;</button>
