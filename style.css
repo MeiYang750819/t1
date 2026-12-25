@@ -65,12 +65,10 @@ body[data-time="evening"] .beam, body[data-time="night"] .beam { display: inline
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .exhibit { font: inherit; min-height: 52px; padding: 8px 10px; background: var(--panel); color: var(--text); border: 3px solid var(--frame); border-radius: 4px; cursor: pointer; text-align: center; }
 .exhibit.current { background: var(--accent); color: #fff; }
-details { margin-bottom: 12px; }
-summary { cursor: pointer; text-align: center; font-weight: bold; padding: 12px; border: 3px solid var(--frame); border-radius: 6px; background: var(--panel); color: var(--text); }
-summary::after { content: " ▾"; }
-details[open] summary::after { content: " ▴"; }
-summary { list-style: none; }
-summary::-webkit-details-marker { display: none; }
+.folders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.folder { font: inherit; font-weight: bold; cursor: pointer; text-align: center; padding: 12px 6px; background: var(--panel); color: var(--text); }
+.folder::after { content: " ▾"; }
+.folder[aria-expanded="true"]::after { content: " ▴"; }
 
 .panel h2 { margin-top: 0; }
 .exhibits .links { text-align: center; }
@@ -169,15 +167,24 @@ footer hr { border: 0; border-top: 1px solid #777; }
 #room-title, #room-intro, .mail-intro { text-align: center; }
 
 /* ================ 黑膠唱盤 ================ */
-.deck { display: flex; justify-content: center; align-items: center; gap: 16px; margin-bottom: 8px; }
-.deck .record { flex: 0 1 240px; min-width: 0; aspect-ratio: 1; }
-.deck .record svg { display: block; width: 100%; }
-.deck .record.spin { animation: spin 3s linear infinite; }
-.deck .cover { flex: 0 1 240px; min-width: 0; width: auto; margin: 0; }
+.turntable { width: 100%; max-width: 260px; margin: 0 auto; aspect-ratio: 1; scroll-margin-top: 70px; }
+.turntable svg { display: block; width: 100%; }
+.turntable.spin svg { animation: spin 3s linear infinite; }
+#view-room[data-room="music"] .room { display: grid; grid-template-columns: minmax(0, 620px); justify-content: center; }
+@media (min-width: 860px) {
+  #view-room[data-room="music"] .room.open { grid-template-columns: 320px minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  #view-room[data-room="music"] .room.open .turntable { grid-column: 1; grid-row: 1; }
+  #view-room[data-room="music"] .room.open .exhibits { grid-column: 1; grid-row: 2; }
+  #view-room[data-room="music"] .room.open .panel { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (max-width: 859px) {
+  #view-room[data-room="music"] .panel { order: 1; }
+  #view-room[data-room="music"] .exhibits { order: 2; }
+}
 .song-info { text-align: center; }
 
 /* ================ 各展間的展品造型 ================ */
-#view-room .exhibit, #view-room summary { border: 0; transition: transform .2s; box-shadow: 0 4px 10px rgba(0,0,0,.18); }
+#view-room .exhibit, #view-room .folder { border: 0; transition: transform .2s; box-shadow: 0 4px 10px rgba(0,0,0,.18); }
 #view-room .exhibit:hover { transform: translateY(-3px) rotate(-1deg); }
 #view-room .grid { gap: 12px; }
 #view-room .panel { border: 0; border-top: 10px solid var(--theme); border-radius: 22px; box-shadow: 0 12px 30px rgba(0,0,0,.22); }
@@ -187,7 +194,7 @@ footer hr { border: 0; border-top: 1px solid #777; }
 #view-room[data-room="sys"]   { --theme: #2f9c95; }
 
 /* 音樂沙灘：音樂祭票券 */
-#view-room[data-room="music"] .exhibit, #view-room[data-room="music"] summary { color: #4a1f14; border-radius: 10px;
+#view-room[data-room="music"] .exhibit, #view-room[data-room="music"] .folder { color: #4a1f14; border-radius: 10px;
   background: radial-gradient(circle at 0 50%, transparent 9px, #ffd9a0 10px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 9px, #ffc3a8 10px) right / 51% 100% no-repeat; box-shadow: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,.2)); }
 /* 人資承辦：資料夾 */
 #view-room[data-room="biz"] .exhibit { position: relative; margin-top: 12px; min-height: 64px; border-radius: 0 10px 10px 10px; background: linear-gradient(#f6d58e, #ecc066); color: #4a3000; }
