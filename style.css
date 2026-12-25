@@ -10,6 +10,7 @@
   --footer-logo-width: 100px;
 }
 /* 依時間自動切換：早上 / 傍晚 / 夜晚 */
+body[data-time="dawn"] { --wall: #ffd96b; --ink: #4a3300; --sky1: #ffc94d; --sky2: #fff1b8; --sea: #4fa9bd; }
 body[data-time="morning"] { --wall: #cfe8fa; --ink: #17324a; --sky1: #8fd3f4; --sky2: #e8f7ff; --sea: #3aa6c4; }
 body[data-time="evening"] { --wall: #fbd5b5; --ink: #4a2320; --sky1: #f08a7a; --sky2: #ffd98a; --sea: #7a7fae; }
 body[data-time="night"]   { --wall: #141a2b; --ink: #eef0f7; --sky1: #0b1230; --sky2: #2c3b6e; --sea: #1b3658; }
@@ -49,6 +50,7 @@ a { color: inherit; }
 .moon, .stars, .beam { display: none; }
 body[data-time="evening"] .sun { fill: #ff7a45; transform: translateY(48px); }
 body[data-time="night"] .sun { display: none; }
+body[data-time="dawn"] .sun { fill: #ffab2e; transform: translateY(55px); }
 body[data-time="night"] .moon, body[data-time="night"] .stars { display: inline; }
 body[data-time="evening"] .beam, body[data-time="night"] .beam { display: inline; animation: blink 2.6s ease-in-out infinite alternate; }
 @keyframes blink { from { opacity: .25; } to { opacity: .8; } }
@@ -110,14 +112,14 @@ footer hr { border: 0; border-top: 1px solid #777; }
 
 /* ================ LOGO 點亮（無外框） ================ */
 .stamp { position: fixed; right: 12px; bottom: 12px; z-index: 30; width: 90px; pointer-events: none; }
-.stamp img { display: block; width: 100%; filter: drop-shadow(0 0 2px rgba(255,255,255,.9)); }
+.stamp img { display: block; width: 100%; }
 .stamp .base { opacity: .25; }
 .stamp .fill { position: absolute; top: 0; left: 0; clip-path: inset(100% 0 0 0); transition: clip-path .7s; }
 .stamp.done { animation: pop .8s ease 2; }
 @keyframes pop { 50% { transform: scale(1.18); } }
 
-/* 「已點亮」飄出文字 */
-.toast { position: fixed; z-index: 40; pointer-events: none; opacity: 0; transform: translate(-50%, -50%); background: #ffd54a; color: #3d2f12; font-weight: bold; padding: 6px 16px; border-radius: 20px; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+/* 「已點亮」飄出文字（無外框） */
+.toast { position: fixed; z-index: 40; pointer-events: none; opacity: 0; transform: translate(-50%, -50%); color: #e07b00; font-weight: bold; font-size: 19px; white-space: nowrap; }
 .toast.show { animation: float 2s ease forwards; }
 @keyframes float { 0% { opacity: 0; margin-top: 0; } 15%, 70% { opacity: 1; } 100% { opacity: 0; margin-top: -60px; } }
 
@@ -162,3 +164,38 @@ footer hr { border: 0; border-top: 1px solid #777; }
   .profile > div { flex: none; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ================ 置中 ================ */
+#room-title, #room-intro, .mail-intro { text-align: center; }
+
+/* ================ 黑膠唱盤 ================ */
+.deck { display: flex; justify-content: center; align-items: center; gap: 16px; margin-bottom: 8px; }
+.deck .record { flex: 0 1 240px; min-width: 0; aspect-ratio: 1; }
+.deck .record svg { display: block; width: 100%; }
+.deck .record.spin { animation: spin 3s linear infinite; }
+.deck .cover { flex: 0 1 240px; min-width: 0; width: auto; margin: 0; }
+.song-info { text-align: center; }
+
+/* ================ 各展間的展品造型 ================ */
+#view-room .exhibit, #view-room summary { border: 0; transition: transform .2s; box-shadow: 0 4px 10px rgba(0,0,0,.18); }
+#view-room .exhibit:hover { transform: translateY(-3px) rotate(-1deg); }
+#view-room .grid { gap: 12px; }
+#view-room .panel { border: 0; border-top: 10px solid var(--theme); border-radius: 22px; box-shadow: 0 12px 30px rgba(0,0,0,.22); }
+#view-room[data-room="music"] { --theme: #ff7e67; }
+#view-room[data-room="biz"]   { --theme: #c98a2b; }
+#view-room[data-room="law"]   { --theme: #d0453b; }
+#view-room[data-room="sys"]   { --theme: #2f9c95; }
+
+/* 音樂沙灘：音樂祭票券 */
+#view-room[data-room="music"] .exhibit, #view-room[data-room="music"] summary { color: #4a1f14; border-radius: 10px;
+  background: radial-gradient(circle at 0 50%, transparent 9px, #ffd9a0 10px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 9px, #ffc3a8 10px) right / 51% 100% no-repeat; box-shadow: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,.2)); }
+/* 人資承辦：資料夾 */
+#view-room[data-room="biz"] .exhibit { position: relative; margin-top: 12px; min-height: 64px; border-radius: 0 10px 10px 10px; background: linear-gradient(#f6d58e, #ecc066); color: #4a3000; }
+#view-room[data-room="biz"] .exhibit::before { content: ""; position: absolute; left: 0; top: -11px; width: 46%; height: 12px; border-radius: 10px 10px 0 0; background: #f6d58e; }
+/* 勞資燈塔：紅白燈塔條紋 */
+#view-room[data-room="law"] .exhibit { min-height: 64px; border-radius: 28px 28px 10px 10px; color: #2a2622; background: linear-gradient(#d0453b 0 9px, #fffaf0 9px calc(100% - 9px), #d0453b calc(100% - 9px)); }
+/* 系統工坊：電腦視窗 */
+#view-room[data-room="sys"] .exhibit { min-height: 68px; padding-top: 24px; border-radius: 10px; color: #e8fffb;
+  background: radial-gradient(circle at 12px 10px, #ff6b5f 4px, transparent 5px), radial-gradient(circle at 26px 10px, #ffc648 4px, transparent 5px), radial-gradient(circle at 40px 10px, #3fcf6a 4px, transparent 5px), linear-gradient(#3c4659 0 20px, #222a38 20px); }
+/* 點選中：加上底線與光暈 */
+#view-room .exhibit.current { text-decoration: underline; text-underline-offset: 5px; outline: 3px solid var(--theme); outline-offset: 3px; }
