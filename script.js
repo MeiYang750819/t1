@@ -38,6 +38,9 @@ function sky(id, inner) {
     '<g class="stars" fill="#fff"><circle cx="40" cy="30" r="2"/><circle cx="120" cy="55" r="1.5"/><circle cx="200" cy="24" r="2"/><circle cx="260" cy="70" r="1.5"/><circle cx="80" cy="90" r="1.5"/></g>' +
     inner + '</svg>';
 }
+function flow(y, opacity) {
+  return '<path class="a-wave" d="M0 ' + y + 'q20-10 40 0t40 0' + new Array(10).join(' t40 0') + '" fill="none" stroke="#fff" stroke-width="3" opacity="' + opacity + '"/>';
+}
 var ART = {
   // 音樂沙灘：海、沙灘、舞台、彩旗、觀眾
   music: '<rect class="sea" y="150" width="400" height="60"/><path class="a-wave" d="M0 170q20-10 40 0t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/><path d="M0 200Q100 180 200 200T400 196V300H0Z" fill="#f0d49a"/>' +
@@ -58,11 +61,11 @@ var ART = {
     '<rect x="355" y="160" width="28" height="52" rx="6" fill="#1f2430"/><rect class="a-blink" x="359" y="167" width="20" height="34" fill="#ffd98a"/>' +
     '<g fill="none" stroke="#e8a33d" stroke-width="11" stroke-dasharray="9 7"><circle class="a-spin" cx="255" cy="70" r="24"/><circle class="a-spin" style="animation-direction:reverse" cx="298" cy="105" r="15"/></g>',
   // 勞資燈塔
-  law: '<rect class="sea" y="200" width="400" height="100"/><path d="M110 300Q130 215 200 210T300 300Z" fill="#5e564f"/>' +
+  law: '<rect class="sea" y="200" width="400" height="100"/>' + flow(222, '.6') + flow(262, '.5') + '<path d="M110 300Q130 215 200 210T300 300Z" fill="#5e564f"/>' +
     '<g class="beam" fill="#ffe680"><path d="M180 82L0 30v100z"/><path d="M220 82L400 30v100z"/></g>' +
     '<path d="M172 222l12-124h32l12 124z" fill="#fff"/><path d="M180 140h40l3 26h-46zM175 190h50l2 22h-54z" fill="#d0453b"/>' +
     '<rect x="176" y="92" width="48" height="8" fill="#333"/><rect x="184" y="70" width="32" height="24" fill="#ffd54a" stroke="#333" stroke-width="3"/><path d="M180 70l20-24l20 24z" fill="#d0453b"/><rect x="192" y="200" width="16" height="22" fill="#4a3426"/>' +
-    '<path d="M20 240q20-12 40 0t40 0M290 252q20-12 40 0t40 0" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>',
+    flow(214, '.3') + flow(246, '.6') + flow(278, '.45'),
   // 人資承辦：辦公桌、文件、印章、計算機
   biz: '<rect y="190" width="400" height="110" fill="#9a6b45"/>' +
     '<g transform="rotate(-8 120 190)"><rect x="60" y="110" width="120" height="160" fill="#fff"/><path d="M78 140h84M78 162h84M78 184h60M78 206h84" stroke="#8a93a0" stroke-width="5"/><circle cx="145" cy="240" r="18" fill="none" stroke="#c0392b" stroke-width="5"/></g>' +
@@ -121,19 +124,18 @@ function toast(button) {
   void t.offsetWidth; // 重新播放動畫
   t.classList.add('show');
 }
-// 點亮圖檔：找不到 img1 時改找 im1
-document.querySelectorAll('.stamp img').forEach(function (img) {
-  function retry() { if (!img.dataset.tried) { img.dataset.tried = 1; img.src = 'assets/im1/MYs_logo_點亮.png'; } }
-  img.onerror = retry;
-  if (img.complete && !img.naturalWidth) retry();
-});
-
 /* ================= 依時間自動切換 ================= */
+// 05–07 清晨（蛋黃色）、07–17 白天（藍）、17–19 傍晚、19–05 夜晚
 function setTime() {
   var h = new Date().getHours();
-  var t = h >= 5 && h < 17 ? 'morning' : h >= 17 && h < 19 ? 'evening' : 'night';
+  var t = h >= 5 && h < 7 ? 'dawn' : h >= 7 && h < 17 ? 'morning' : h >= 17 && h < 19 ? 'evening' : 'night';
   document.body.dataset.time = t;
-  $('greeting').textContent = { morning: '早安！', evening: '傍晚好！', night: '晚安！' }[t];
+  $('greeting').textContent = { dawn: '早安！', morning: '早安！', evening: '傍晚好！', night: '晚安！' }[t];
+  // 白天用深色字 LOGO，傍晚與夜晚用原本的白色字 LOGO
+  var logo = 'assets/img1/MYs_logo_' + (t === 'dawn' || t === 'morning' ? '去背1' : '去背') + '.png';
+  document.querySelectorAll('.logo-swap').forEach(function (img) {
+    if (img.getAttribute('src') !== logo) img.setAttribute('src', logo);
+  });
 }
 setTime();
 setInterval(setTime, 60000);
@@ -161,8 +163,9 @@ function openItem(item, button) {
     box.appendChild(item.tpl.content.cloneNode(true));
     panel.appendChild(box);
   }
+  var first = !seen[item.id];
   mark(item);
-  toast(button); // 版面排好後才抓按鈕位置
+  if (first) toast(button); // 版面排好後才抓按鈕位置
   // 窄畫面：等「已點亮」飄完再捲到內容，避免文字跟按鈕分開
   if (window.innerWidth < 860) setTimeout(function () { panel.scrollIntoView({ behavior: 'smooth' }); }, 700);
 }
@@ -182,7 +185,13 @@ function showSong(panel, s) {
   warn.hidden = true;
   audio.onerror = function () { warn.hidden = false; };
   audio.src = 'assets/music/' + s.file;
-  panel.append(cover, el('p', '', s.info), audio, warn);
+  var colors = ['#e8705a', '#7fb4a3', '#e9b44c', '#8d9be0', '#9fc46b', '#d96fa0', '#f08a4b', '#5fb6d9'];
+  var disc = el('div', 'record spin', '<svg viewBox="0 0 200 200" role="img" aria-label="轉動中的黑膠唱片"><circle cx="100" cy="100" r="98" fill="#08070a"/><g fill="none" stroke="#3a3346"><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="50"/></g><circle cx="100" cy="100" r="38" fill="' + colors[SONGS.indexOf(s) % colors.length] + '"/><rect x="96" y="66" width="8" height="18" rx="3" fill="#17131f"/><circle cx="100" cy="100" r="5" fill="#f3eee6"/></svg>');
+  audio.onpause = function () { disc.classList.remove('spin'); };
+  audio.onplay = function () { disc.classList.add('spin'); };
+  var deck = el('div', 'deck');
+  deck.append(disc, cover);
+  panel.append(deck, el('p', 'song-info', s.info), audio, warn);
   panel.appendChild(el('h3', '', '創作理念'));
   var p = el('p');
   p.style.whiteSpace = 'pre-line';
@@ -195,6 +204,7 @@ function showSong(panel, s) {
 }
 
 function renderRoom(key) {
+  $('view-room').dataset.room = key;
   $('room-title').textContent = ROOMS[key].title;
   $('room-intro').textContent = ROOMS[key].intro;
   var list = $('exhibits'), grid, group, folder, box;
