@@ -155,6 +155,8 @@ function openItem(item, button) {
   panel.hidden = false;
   panel.parentNode.classList.add('open');
   panel.innerHTML = '';
+  panel.classList.toggle('song', !!item.song);
+  if (!item.song) drawProp(item.room, item.title, true);
   panel.appendChild(el('h2', '', item.title));
   if (item.song) showSong(panel, item.song);
   else if (item.tool) item.tool(panel);
@@ -167,7 +169,7 @@ function openItem(item, button) {
   mark(item);
   if (first) toast(button); // 版面排好後才抓按鈕位置
   // 窄畫面：等「已點亮」飄完再捲到內容，避免文字跟按鈕分開
-  if (window.innerWidth < 860) setTimeout(function () { (item.song ? $('turntable') : panel).scrollIntoView({ behavior: 'smooth' }); }, 700);
+  if (window.innerWidth < 860) setTimeout(function () { $('turntable').scrollIntoView({ behavior: 'smooth' }); }, 700);
 }
 
 function linkRow(links) {
@@ -177,7 +179,7 @@ function linkRow(links) {
 /* ================= 黑膠唱盤（在音樂沙灘介面上） ================= */
 var DISC_COLORS = ['#e8705a', '#7fb4a3', '#e9b44c', '#8d9be0', '#9fc46b', '#d96fa0', '#f08a4b', '#5fb6d9'];
 function drawRecord(color) {
-  var grooves = [84, 76, 68, 60, 52, 45].map(function (r) { return '<circle r="' + r + '"/>'; }).join('');
+  var grooves = [80, 68, 56, 45].map(function (r) { return '<circle r="' + r + '"/>'; }).join('');
   $('turntable').innerHTML = '<svg viewBox="0 0 320 250" role="img" aria-label="黑膠唱盤">' +
     '<defs><linearGradient id="tt-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9824f"/><stop offset="1" stop-color="#7a4a2a"/></linearGradient>' +
     '<linearGradient id="tt-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset="1" stop-color="#8c939d"/></linearGradient></defs>' +
@@ -187,20 +189,107 @@ function drawRecord(color) {
     '<rect x="10" y="18" width="300" height="186" rx="18" fill="url(#tt-top)"/>' +
     '<rect x="14" y="22" width="292" height="178" rx="15" fill="none" stroke="#e0b083" stroke-opacity=".5" stroke-width="2"/>' +
     // 轉盤與唱片（壓扁成斜視角度，裡面照常旋轉）
-    '<g transform="translate(138 116) scale(1 .82)"><circle cy="9" r="96" fill="#5b616b"/><circle r="96" fill="url(#tt-metal)"/><circle cy="-4" r="90" fill="#08070a"/>' +
+    '<g transform="translate(138 109) scale(1 .82)"><circle cy="9" r="96" fill="#5b616b"/><circle r="96" fill="url(#tt-metal)"/><circle cy="-4" r="90" fill="#08070a"/>' +
     '<g transform="translate(0 -4)"><g class="disc"><g fill="none" stroke="#34303c">' + grooves + '</g><circle r="34" fill="' + color + '"/><rect x="-4" y="-28" width="8" height="14" rx="3" fill="#17131f"/></g>' +
     // 反光固定不轉
     '<path d="M0 0L-78-45A90 90 0 0 1-45-78ZM0 0L78 45A90 90 0 0 1 45 78Z" fill="#fff" opacity=".09"/><circle r="6" fill="url(#tt-metal)"/></g></g>' +
-    // 唱臂
+    // 唱臂（轉軸在白色底座正中心）
     '<ellipse cx="268" cy="64" rx="21" ry="17" fill="#5b616b"/><ellipse cx="268" cy="59" rx="21" ry="17" fill="url(#tt-metal)"/>' +
-    '<g class="arm"><path d="M268 56L268 132L246 158" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="7" transform="translate(5 8)"/><path d="M268 56L268 132L246 158" fill="none" stroke="#e8ebef" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="236" y="152" width="18" height="24" rx="4" fill="#23262d" transform="rotate(40 245 164)"/><circle cx="268" cy="44" r="10" fill="#3c424d"/></g>' +
-    '<circle cx="268" cy="58" r="8" fill="#3c424d"/>' +
+    '<g class="arm"><g class="arm-bob"><path d="M268 59L268 132L246 158" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="7" stroke-linejoin="round" transform="translate(5 8)"/><path d="M268 59L268 132L246 158" fill="none" stroke="#e8ebef" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="236" y="152" width="18" height="24" rx="4" fill="#23262d" transform="rotate(40 245 164)"/></g></g>' +
+    '<circle cx="268" cy="59" r="9" fill="#3c424d"/><circle cx="268" cy="59" r="3" fill="#c9ced6"/>' +
     // 旋鈕與指示燈
     '<circle cx="280" cy="180" r="11" fill="#3c424d"/><circle cx="280" cy="177" r="11" fill="url(#tt-metal)"/><circle class="led" cx="40" cy="180" r="5"/></svg>';
 }
 function spinRecord(s) {
   drawRecord(DISC_COLORS[SONGS.indexOf(s) % DISC_COLORS.length]);
   $('turntable').classList.add('spin');
+}
+
+/* ================= 人資／燈塔／工坊的互動擺設 ================= */
+function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+var PROPS = {
+  // 人資承辦：蓋章的合約桌
+  biz: { hint: '點一項業務，蓋上印章', label: '合約與印章', draw: function (title) {
+    return '<ellipse cx="160" cy="232" rx="150" ry="14" fill="#000" opacity=".22"/>' +
+      '<rect x="10" y="42" width="300" height="186" rx="18" fill="#4a2b17"/><rect x="10" y="18" width="300" height="186" rx="18" fill="#9a6b45"/>' +
+      '<g transform="rotate(-4 130 112)"><rect x="42" y="36" width="170" height="154" rx="4" fill="#000" opacity=".2" transform="translate(5 6)"/><rect x="42" y="36" width="170" height="154" rx="4" fill="#fffdf6"/>' +
+      '<text x="127" y="62" text-anchor="middle" font-size="15" font-weight="bold" fill="#3d2f12">' + esc(title || '服務洽詢單') + '</text>' +
+      '<path d="M60 80h134M60 96h134M60 112h100M60 128h120" stroke="#b9c0ca" stroke-width="5"/>' +
+      '<g class="seal"><circle cx="164" cy="158" r="25" fill="none" stroke="#c0392b" stroke-width="4"/><text x="164" y="163" text-anchor="middle" font-size="13" font-weight="bold" fill="#c0392b">可洽詢</text></g></g>' +
+      '<g class="stamper"><ellipse cx="255" cy="166" rx="30" ry="9" fill="#000" opacity=".25"/><rect x="228" y="140" width="54" height="22" rx="4" fill="#c0392b"/><path d="M240 140h30l-9-14v-26a17 17 0 1 0-12 0v26z" fill="#7a2e28"/></g>';
+  } },
+  // 勞資燈塔：點燈
+  law: { hint: '點一個主題，燈塔亮燈', label: '燈塔', draw: function (title) {
+    var wave = function (y) { return '<path class="w" d="M-80 ' + y + 'q20-10 40 0t40 0' + new Array(13).join(' t40 0') + '" fill="none" stroke="#fff" stroke-width="3" opacity=".55"/>'; };
+    return '<defs><clipPath id="lh-clip"><rect x="10" y="10" width="300" height="230" rx="18"/></clipPath></defs><g clip-path="url(#lh-clip)">' +
+      '<rect width="320" height="250" fill="#1d2a52"/><g fill="#fff"><circle cx="40" cy="40" r="2"/><circle cx="92" cy="70" r="1.5"/><circle cx="250" cy="34" r="2"/><circle cx="286" cy="96" r="1.5"/></g>' +
+      '<g class="rays" fill="#ffe680"><path d="M160 74L-10 30v88z"/><path d="M160 74L330 30v88z"/></g>' +
+      '<rect y="166" width="320" height="84" fill="#1f5575"/>' + wave(182) + wave(208) +
+      '<path d="M78 222Q100 162 160 158T242 222Z" fill="#5e564f"/>' +
+      '<path d="M138 172l10-88h24l10 88z" fill="#fff"/><path d="M145 110h30l2 20h-34zM141 142h38l2 16h-42z" fill="#d0453b"/>' +
+      '<rect x="141" y="80" width="38" height="7" fill="#222"/><rect class="lamp" x="148" y="62" width="24" height="20" stroke="#222" stroke-width="3"/><path d="M144 62l16-20l16 20z" fill="#d0453b"/>' +
+      '<rect x="40" y="208" width="240" height="26" rx="13" fill="#fffaf0"/><text x="160" y="226" text-anchor="middle" font-size="14" font-weight="bold" fill="#2a2622">' + esc(title || '點燈照亮你的權益') + '</text></g>';
+  } },
+  // 系統工坊：會開機的電腦
+  sys: { hint: '點一個系統，電腦開啟畫面', label: '電腦', draw: function (title) {
+    var keys = '';
+    for (var r = 0; r < 2; r++) for (var i = 0; i < 11; i++) keys += '<rect class="key" style="animation-delay:' + ((i * 3 + r) % 7 * .09) + 's" x="' + (58 + i * 16) + '" y="' + (206 + r * 11) + '" width="12" height="8" rx="2"/>';
+    return '<ellipse cx="160" cy="234" rx="150" ry="13" fill="#000" opacity=".22"/>' +
+      '<rect x="262" y="52" width="46" height="150" rx="6" fill="#2e3440"/><g class="leds"><circle cx="275" cy="72" r="4"/><circle cx="275" cy="90" r="4"/><circle cx="275" cy="108" r="4"/></g><path d="M272 168h26M272 178h26M272 188h26" stroke="#8b93a5" stroke-width="3"/>' +
+      '<path d="M122 164h36l8 26h-52z" fill="#596070"/><rect x="100" y="188" width="80" height="8" rx="3" fill="#3c4250"/>' +
+      '<rect x="18" y="20" width="236" height="148" rx="12" fill="#1f2430"/><rect class="screen" x="28" y="30" width="216" height="128" rx="4"/>' +
+      (title
+        ? '<g class="boot"><text x="42" y="58" font-size="12" fill="#5eead4" font-family="monospace">&gt; 系統啟動中...</text><text x="136" y="96" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">' + esc(title) + '</text><rect x="52" y="112" width="168" height="9" rx="4" fill="#3c4659"/><rect class="load" x="52" y="112" width="168" height="9" rx="4" fill="#5eead4"/><text class="done" x="136" y="143" text-anchor="middle" font-size="12" fill="#ffd54a">✔ 已開啟</text></g>'
+        : '<text x="42" y="58" font-size="12" fill="#5eead4" font-family="monospace">&gt; 請選擇系統<tspan class="cursor">_</tspan></text>') +
+      '<rect x="50" y="200" width="190" height="30" rx="6" fill="#d9dee8"/>' + keys + '<rect x="250" y="206" width="22" height="28" rx="10" fill="#d9dee8"/>';
+  } }
+};
+var propRoom = '', propTitle = '';
+function drawProp(key, title, on) {
+  var prop = PROPS[key], box = $('turntable');
+  propRoom = key;
+  propTitle = title;
+  box.innerHTML = '<svg viewBox="0 0 320 250" role="button" tabindex="0" aria-label="' + prop.label + '，點一下重播">' + prop.draw(title) + '</svg><p class="prop-hint">' + prop.hint + '</p>';
+  if (on) replay();
+}
+function replay() {
+  var box = $('turntable');
+  box.classList.remove('on');
+  void box.offsetWidth; // 重新播放動畫
+  box.classList.add('on');
+}
+// 直接點擺設：燈塔開關燈，其他重播一次
+$('turntable').addEventListener('click', function () {
+  if (!propRoom) return;
+  if (propRoom === 'law') this.classList.toggle('on'); else if (propTitle) replay();
+});
+$('turntable').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.click(); }
+});
+
+/* ================= 播放次數 =================
+   目前存在這台裝置的瀏覽器；日後接後端只要改這兩個函式 */
+var PLAY_KEY = 'mys-plays-v1';
+function allPlays() { try { return JSON.parse(localStorage.getItem(PLAY_KEY)) || {}; } catch (e) { return {}; } }
+var plays = allPlays();
+function getPlays(name) { return plays[name] || 0; }
+function recordPlay(name) {
+  plays[name] = getPlays(name) + 1;
+  try { localStorage.setItem(PLAY_KEY, JSON.stringify(plays)); } catch (e) {}
+}
+// 實際聽滿 15 秒才算一次（拖曳進度條不算）
+function countPlays(audio, name, label) {
+  var heard = 0, last = 0, counted = false;
+  function show() { label.textContent = '▶ 播放次數：' + getPlays(name); }
+  audio.addEventListener('timeupdate', function () {
+    var step = audio.currentTime - last;
+    last = audio.currentTime;
+    if (!audio.seeking && step > 0 && step < 1.5) heard += step;
+    if (!counted && heard >= 15) { counted = true; recordPlay(name); show(); }
+  });
+  audio.addEventListener('seeking', function () { last = audio.currentTime; });
+  audio.addEventListener('ended', function () { heard = 0; last = 0; counted = false; });
+  show();
 }
 
 function showSong(panel, s) {
@@ -217,7 +306,9 @@ function showSong(panel, s) {
   spinRecord(s);
   audio.onpause = function () { if (audio.isConnected) $('turntable').classList.remove('spin'); };
   audio.onplay = function () { $('turntable').classList.add('spin'); };
-  panel.append(cover, el('p', 'song-info', s.info), audio, warn);
+  var count = el('p', 'plays');
+  countPlays(audio, s.name, count);
+  panel.append(cover, el('p', 'song-info', s.info), audio, count, warn);
   panel.appendChild(el('h3', '', '創作理念'));
   var p = el('p');
   p.style.whiteSpace = 'pre-line';
@@ -251,9 +342,10 @@ function addFolder(tabs, name, box) {
 function renderRoom(key) {
   $('view-room').dataset.room = key;
   var table = $('turntable');
-  table.hidden = key !== 'music';
-  table.classList.remove('spin');
-  if (key === 'music') drawRecord('#5a5266');
+  table.hidden = false;
+  table.className = 'turntable prop-' + key;
+  propRoom = '';
+  if (key === 'music') drawRecord('#5a5266'); else drawProp(key, '', false);
   $('room-title').textContent = ROOMS[key].title;
   $('room-intro').textContent = ROOMS[key].intro;
   var list = $('exhibits'), grid, group, folder, box, tabs;
