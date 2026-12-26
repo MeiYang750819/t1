@@ -59,7 +59,7 @@ var ART = {
     '<rect x="120" y="248" width="120" height="18" rx="4" fill="#d9dee8"/><rect x="255" y="244" width="22" height="32" rx="10" fill="#d9dee8"/>' +
     '<rect x="300" y="248" width="70" height="30" rx="5" fill="#596070"/><rect x="312" y="232" width="46" height="24" fill="#fff"/>' +
     '<rect x="355" y="160" width="28" height="52" rx="6" fill="#1f2430"/><rect class="a-blink" x="359" y="167" width="20" height="34" fill="#ffd98a"/>' +
-    '<g fill="none" stroke="#e8a33d" stroke-width="11" stroke-dasharray="9 7"><circle class="a-spin" cx="255" cy="70" r="24"/><circle class="a-spin" style="animation-direction:reverse" cx="298" cy="105" r="15"/></g>',
+    '<g fill="none" stroke="#6b7890" stroke-width="11" stroke-dasharray="9 7"><circle class="a-spin" cx="145" cy="52" r="24"/><circle class="a-spin" style="animation-direction:reverse" cx="188" cy="76" r="14"/></g>',
   // 勞資燈塔
   law: '<rect class="sea" y="200" width="400" height="100"/>' + flow(218, '.55') + flow(246, '.6') + flow(278, '.45') + '<path d="M110 300Q130 215 200 210T300 300Z" fill="#5e564f"/>' +
     '<g class="beam" fill="#ffe680"><path d="M180 82L0 30v100z"/><path d="M220 82L400 30v100z"/></g>' +
@@ -131,8 +131,8 @@ function setTime() {
   var t = h >= 5 && h < 7 ? 'dawn' : h >= 7 && h < 17 ? 'morning' : h >= 17 && h < 19 ? 'evening' : 'night';
   document.body.dataset.time = t;
   $('greeting').textContent = { dawn: '早安！', morning: '早安！', evening: '傍晚好！', night: '晚安！' }[t];
-  // 白天用深色字 LOGO，傍晚與夜晚用原本的白色字 LOGO
-  var logo = 'assets/img1/MYs_logo_' + (t === 'dawn' || t === 'morning' ? '去背1' : '去背') + '.png';
+  // 只有夜晚用白色字 LOGO，其他淺色背景用深色字
+  var logo = 'assets/img1/MYs_logo_' + (t === 'night' ? '去背' : '去背1') + '.png';
   document.querySelectorAll('.logo-swap').forEach(function (img) {
     if (img.getAttribute('src') !== logo) img.setAttribute('src', logo);
   });
@@ -177,7 +177,26 @@ function linkRow(links) {
 /* ================= 黑膠唱盤（在音樂沙灘介面上） ================= */
 var DISC_COLORS = ['#e8705a', '#7fb4a3', '#e9b44c', '#8d9be0', '#9fc46b', '#d96fa0', '#f08a4b', '#5fb6d9'];
 function drawRecord(color) {
-  $('turntable').innerHTML = '<svg viewBox="0 0 200 200" role="img" aria-label="黑膠唱片"><circle cx="100" cy="100" r="98" fill="#08070a"/><g fill="none" stroke="#3a3346"><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="50"/></g><circle cx="100" cy="100" r="38" fill="' + color + '"/><rect x="96" y="66" width="8" height="18" rx="3" fill="#17131f"/><circle cx="100" cy="100" r="5" fill="#f3eee6"/></svg>';
+  var grooves = [84, 76, 68, 60, 52, 45].map(function (r) { return '<circle r="' + r + '"/>'; }).join('');
+  $('turntable').innerHTML = '<svg viewBox="0 0 320 250" role="img" aria-label="黑膠唱盤">' +
+    '<defs><linearGradient id="tt-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9824f"/><stop offset="1" stop-color="#7a4a2a"/></linearGradient>' +
+    '<linearGradient id="tt-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset="1" stop-color="#8c939d"/></linearGradient></defs>' +
+    '<ellipse cx="160" cy="232" rx="150" ry="14" fill="#000" opacity=".22"/>' +
+    // 機身：側面厚度＋木質上蓋
+    '<rect x="10" y="42" width="300" height="186" rx="18" fill="#4a2b17"/>' +
+    '<rect x="10" y="18" width="300" height="186" rx="18" fill="url(#tt-top)"/>' +
+    '<rect x="14" y="22" width="292" height="178" rx="15" fill="none" stroke="#e0b083" stroke-opacity=".5" stroke-width="2"/>' +
+    // 轉盤與唱片（壓扁成斜視角度，裡面照常旋轉）
+    '<g transform="translate(138 116) scale(1 .82)"><circle cy="9" r="96" fill="#5b616b"/><circle r="96" fill="url(#tt-metal)"/><circle cy="-4" r="90" fill="#08070a"/>' +
+    '<g transform="translate(0 -4)"><g class="disc"><g fill="none" stroke="#34303c">' + grooves + '</g><circle r="34" fill="' + color + '"/><rect x="-4" y="-28" width="8" height="14" rx="3" fill="#17131f"/></g>' +
+    // 反光固定不轉
+    '<path d="M0 0L-78-45A90 90 0 0 1-45-78ZM0 0L78 45A90 90 0 0 1 45 78Z" fill="#fff" opacity=".09"/><circle r="6" fill="url(#tt-metal)"/></g></g>' +
+    // 唱臂
+    '<ellipse cx="268" cy="64" rx="21" ry="17" fill="#5b616b"/><ellipse cx="268" cy="59" rx="21" ry="17" fill="url(#tt-metal)"/>' +
+    '<g class="arm"><path d="M268 56L268 132L246 158" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="7" transform="translate(5 8)"/><path d="M268 56L268 132L246 158" fill="none" stroke="#e8ebef" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="236" y="152" width="18" height="24" rx="4" fill="#23262d" transform="rotate(40 245 164)"/><circle cx="268" cy="44" r="10" fill="#3c424d"/></g>' +
+    '<circle cx="268" cy="58" r="8" fill="#3c424d"/>' +
+    // 旋鈕與指示燈
+    '<circle cx="280" cy="180" r="11" fill="#3c424d"/><circle cx="280" cy="177" r="11" fill="url(#tt-metal)"/><circle class="led" cx="40" cy="180" r="5"/></svg>';
 }
 function spinRecord(s) {
   drawRecord(DISC_COLORS[SONGS.indexOf(s) % DISC_COLORS.length]);
