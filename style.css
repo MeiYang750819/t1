@@ -170,22 +170,24 @@ footer hr { border: 0; border-top: 1px solid #777; }
 /* ================ 黑膠唱盤 ================ */
 .turntable { width: 100%; max-width: 320px; margin: 0 auto; scroll-margin-top: 70px; }
 .turntable svg { display: block; width: 100%; }
-.turntable .disc { transform-origin: 0 0; }
 .turntable.spin .disc { animation: spin 3s linear infinite; }
-.turntable .arm { transform-origin: 268px 58px; transform: rotate(-6deg); transition: transform .8s; }
+.turntable .arm, .turntable .arm-bob { transform-origin: 268px 59px; }
+.turntable.spin .arm-bob { animation: needle 1.6s ease-in-out .8s infinite alternate; }
+@keyframes needle { from { transform: rotate(0deg); } to { transform: rotate(2.4deg) translateY(-2px); } }
+.turntable .arm { transform: rotate(-6deg); transition: transform .8s; }
 .turntable.spin .arm { transform: rotate(24deg); }
 .turntable .led { fill: #5a2a20; }
 .turntable.spin .led { fill: #5cff8a; }
-#view-room[data-room="music"] .room { display: grid; grid-template-columns: minmax(0, 620px); justify-content: center; }
+#view-room .room { display: grid; grid-template-columns: minmax(0, 620px); justify-content: center; }
 @media (min-width: 860px) {
-  #view-room[data-room="music"] .room.open { grid-template-columns: 320px minmax(0, 1fr); grid-template-rows: auto 1fr; }
-  #view-room[data-room="music"] .room.open .turntable { grid-column: 1; grid-row: 1; }
-  #view-room[data-room="music"] .room.open .exhibits { grid-column: 1; grid-row: 2; }
-  #view-room[data-room="music"] .room.open .panel { grid-column: 2; grid-row: 1 / span 2; }
+  #view-room .room.open { grid-template-columns: 320px minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  #view-room .room.open .turntable { grid-column: 1; grid-row: 1; }
+  #view-room .room.open .exhibits { grid-column: 1; grid-row: 2; }
+  #view-room .room.open .panel { grid-column: 2; grid-row: 1 / span 2; }
 }
 @media (max-width: 859px) {
-  #view-room[data-room="music"] .panel { order: 1; }
-  #view-room[data-room="music"] .exhibits { order: 2; }
+  #view-room .panel { order: 1; }
+  #view-room .exhibits { order: 2; }
 }
 .song-info { text-align: center; }
 
@@ -212,3 +214,35 @@ footer hr { border: 0; border-top: 1px solid #777; }
   background: radial-gradient(circle at 12px 10px, #ff6b5f 4px, transparent 5px), radial-gradient(circle at 26px 10px, #ffc648 4px, transparent 5px), radial-gradient(circle at 40px 10px, #3fcf6a 4px, transparent 5px), linear-gradient(#3c4659 0 20px, #222a38 20px); }
 /* 點選中：加上底線與光暈 */
 #view-room .exhibit.current { text-decoration: underline; text-underline-offset: 5px; outline: 3px solid var(--theme); outline-offset: 3px; }
+
+/* ================ 歌曲內容置中 ================ */
+.panel.song { text-align: center; }
+.plays { font-weight: bold; color: var(--accent); }
+
+/* ================ 互動擺設 ================ */
+.prop-biz svg, .prop-law svg, .prop-sys svg { cursor: pointer; }
+.prop-hint { margin: 4px 0 0; text-align: center; font-size: 14px; }
+/* 印章 */
+.prop-biz .seal { opacity: 0; }
+.prop-biz.on .seal { animation: seal 1.2s ease forwards; }
+.prop-biz.on .stamper { animation: stamping 1.2s ease; }
+@keyframes stamping { 0% { transform: translate(0, 0); } 45%, 60% { transform: translate(-91px, -8px); } 100% { transform: translate(0, 0); } }
+@keyframes seal { 0%, 50% { opacity: 0; } 55%, 100% { opacity: .95; } }
+/* 燈塔 */
+.prop-law .rays { opacity: 0; }
+.prop-law .lamp { fill: #6b6450; }
+.prop-law.on .lamp { fill: #ffd54a; }
+.prop-law.on .rays { opacity: .55; transform-origin: 160px 74px; animation: sweep 3s ease-in-out infinite alternate; }
+@keyframes sweep { 0% { transform: scaleX(1); } 50% { transform: scaleX(.15); } 100% { transform: scaleX(1); } }
+.prop-law .w { animation: wave 4s linear infinite; }
+/* 電腦 */
+.prop-sys .screen { fill: #16202e; }
+.prop-sys .leds, .prop-sys .key { fill: #8b93a5; }
+.prop-sys .cursor { animation: led 1s steps(2, jump-none) infinite; }
+.prop-sys.on .leds { fill: #5eead4; animation: led .6s steps(2, jump-none) infinite; }
+.prop-sys.on .key { animation: typing .5s ease 3; }
+@keyframes typing { 50% { fill: #2f9c95; } }
+.prop-sys.on .load { transform-origin: 52px 0; animation: load 1.4s ease forwards; }
+@keyframes load { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.prop-sys.on .done { animation: seal 2.6s ease both; }
+@media (prefers-reduced-motion: reduce) { .prop-biz.on .seal { opacity: .95; } }
