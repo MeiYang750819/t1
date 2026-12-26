@@ -10,14 +10,15 @@
   --footer-logo-width: 100px;
 }
 /* 依時間自動切換：早上 / 傍晚 / 夜晚 */
-body[data-time="dawn"] { --wall: #ffd96b; --ink: #4a3300; --sky1: #ffc94d; --sky2: #fff1b8; --sea: #4fa9bd; }
-body[data-time="morning"] { --wall: #cfe8fa; --ink: #17324a; --sky1: #8fd3f4; --sky2: #e8f7ff; --sea: #3aa6c4; }
-body[data-time="evening"] { --wall: #fbd5b5; --ink: #4a2320; --sky1: #f08a7a; --sky2: #ffd98a; --sea: #7a7fae; }
-body[data-time="night"]   { --wall: #141a2b; --ink: #eef0f7; --sky1: #0b1230; --sky2: #2c3b6e; --sea: #1b3658; }
+body[data-time="dawn"] { --wall: linear-gradient(180deg, #ffc94d 0%, #ffe38f 45%, #fff6d6 100%); --ink: #4a3300; --sky1: #ffc94d; --sky2: #fff1b8; --sea: #4fa9bd; }
+body[data-time="morning"] { --wall: linear-gradient(180deg, #9fd2f7 0%, #cfe8fa 45%, #f0f9ff 100%); --ink: #17324a; --sky1: #8fd3f4; --sky2: #e8f7ff; --sea: #3aa6c4; }
+body[data-time="evening"] { --wall: linear-gradient(180deg, #f6a99a 0%, #fbcfae 45%, #ffe9a8 100%); --ink: #4a2320; --sky1: #f08a7a; --sky2: #ffd98a; --sea: #7a7fae; }
+body[data-time="night"]   { --wall: linear-gradient(180deg, #070b18 0%, #141a2b 45%, #2b3a63 100%); --ink: #eef0f7; --sky1: #0b1230; --sky2: #2c3b6e; --sea: #1b3658; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; font-family: var(--font); background: var(--wall); color: var(--ink); line-height: 1.7; transition: background .6s; }
+body { margin: 0; font-family: var(--font); color: var(--ink); line-height: 1.7; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--wall); }
 img { max-width: 100%; height: auto; }
 main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 40px; min-height: 70vh; }
 h1 { line-height: 1.3; margin: 8px 0; }
@@ -31,7 +32,7 @@ a { color: inherit; }
 .profile > img { width: 240px; cursor: zoom-in; }
 .profile > div { flex: 1 1 320px; }
 .profile h1 { color: #fff; }
-.profile p { margin: 0 0 12px; }
+.profile p { margin: 0; line-height: 1.6; }
 .guide { text-align: center; font-size: 17px; margin: 28px 0 8px; }
 
 /* ================ 畫作牆 ================ */
@@ -167,9 +168,14 @@ footer hr { border: 0; border-top: 1px solid #777; }
 #room-title, #room-intro, .mail-intro { text-align: center; }
 
 /* ================ 黑膠唱盤 ================ */
-.turntable { width: 100%; max-width: 260px; margin: 0 auto; aspect-ratio: 1; scroll-margin-top: 70px; }
+.turntable { width: 100%; max-width: 320px; margin: 0 auto; scroll-margin-top: 70px; }
 .turntable svg { display: block; width: 100%; }
-.turntable.spin svg { animation: spin 3s linear infinite; }
+.turntable .disc { transform-origin: 0 0; }
+.turntable.spin .disc { animation: spin 3s linear infinite; }
+.turntable .arm { transform-origin: 268px 58px; transform: rotate(-6deg); transition: transform .8s; }
+.turntable.spin .arm { transform: rotate(24deg); }
+.turntable .led { fill: #5a2a20; }
+.turntable.spin .led { fill: #5cff8a; }
 #view-room[data-room="music"] .room { display: grid; grid-template-columns: minmax(0, 620px); justify-content: center; }
 @media (min-width: 860px) {
   #view-room[data-room="music"] .room.open { grid-template-columns: 320px minmax(0, 1fr); grid-template-rows: auto 1fr; }
